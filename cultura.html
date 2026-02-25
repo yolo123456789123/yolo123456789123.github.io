@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cultura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ======================================
+       VARIABLES — EDITA AQUÍ FÁCILMENTE
+    ====================================== */
+    :root {
+      --color-fondo:        #0a0a0a;
+      --color-acento:       #f0c040;       /* Dorado — color principal de cultura */
+      --color-acento2:      #e07b20;       /* Naranja secundario */
+      --color-texto:        #ffffff;
+      --color-texto-suave:  #aaaaaa;
+      --color-tarjeta:      #181818;
+      --color-tarjeta-borde:#2a2a2a;
+
+      --fuente-titulo: 'Righteous', cursive;
+      --fuente-cuerpo: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+      min-height: 100vh;
+    }
+
+    /* ======================================
+       HEADER
+    ====================================== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 2px solid var(--color-acento);
+      background: rgba(0,0,0,0.8);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: bajarHeader 0.5s ease both;
+    }
+
+    @keyframes bajarHeader {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.6rem;
+      color: var(--color-acento);
+      text-decoration: none;
+    }
+
+    .btn-volver {
+      font-family: var(--fuente-cuerpo);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid var(--color-acento);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-acento);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-volver:hover { background: var(--color-acento); color: #000; }
+
+    /* ======================================
+       HERO
+    ====================================== */
+
+
+    .hero {
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      animation: aparecerArriba 0.7s ease 0.1s both;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .hero-texto {
+      flex: 1;
+      min-width: 260px;
+      text-align: left;
+    }
+
+    /* 👉 Cambia height para ajustar el tamaño de la imagen */
+    .hero-imagen {
+      height: 220px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(240,192,64,0.3));
+      animation: flotar 4s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-15px); }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(240,192,64,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      color: var(--color-texto);
+      text-shadow: 0 0 40px rgba(240,192,64,0.3);
+    }
+
+    .hero p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--color-texto-suave);
+      max-width: 480px;
+      margin: 1.2rem auto 0;
+    }
+
+    /* ======================================
+       DATO DESTACADO
+    ====================================== */
+    .destacado {
+      background: linear-gradient(135deg, rgba(240,192,64,0.1), rgba(224,123,32,0.08));
+      border: 1px solid rgba(240,192,64,0.25);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      animation: aparecerArriba 0.8s ease 0.3s both;
+    }
+
+    .destacado-icono { font-size: 4rem; flex-shrink: 0; }
+
+    .destacado-texto h2 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      color: var(--color-acento);
+      margin-bottom: 0.5rem;
+    }
+
+    .destacado-texto p {
+      color: var(--color-texto-suave);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ======================================
+       TARJETAS
+    ====================================== */
+    .seccion {
+      padding: 3rem 2rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .seccion-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .seccion-titulo span { color: var(--color-acento); }
+
+    .seccion-linea {
+      width: 50px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta {
+      position: relative;
+      border: 1px solid var(--color-tarjeta-borde);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      animation: aparecerArriba 0.6s ease both;
+      user-select: none;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .tarjeta-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+      z-index: 0;
+    }
+
+    .tarjeta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+      z-index: 1;
+    }
+
+    .tarjeta:hover .tarjeta-bg { transform: scale(1.07); }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-acento);
+      box-shadow: 0 8px 30px rgba(240,192,64,0.3);
+    }
+
+    .tarjeta:active { transform: scale(0.97); }
+
+    .tarjeta-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem;
+    }
+
+    .tarjeta-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .tarjeta-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    .tarjeta-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .tarjeta-hint {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ======================================
+       MODAL
+    ====================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.activo {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #141414;
+      border: 1px solid var(--color-acento);
+      border-radius: 18px;
+      padding: 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      transform: scale(0.85) translateY(30px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 60px rgba(240,192,64,0.15);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.activo .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--color-texto-suave);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .modal-cerrar:hover { color: #fff; transform: rotate(90deg); }
+
+    .modal-icono { font-size: 4rem; margin-bottom: 1rem; display: block; }
+
+    .modal-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-linea {
+      width: 40px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-datos { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .modal-dato {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--color-texto-suave);
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .modal-dato-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .modal-dato strong { color: var(--color-texto); }
+
+    /* ======================================
+       ANIMACIONES Y RESPONSIVE
+    ====================================== */
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tarjeta:nth-child(1) { animation-delay: 0.1s; }
+    .tarjeta:nth-child(2) { animation-delay: 0.2s; }
+    .tarjeta:nth-child(3) { animation-delay: 0.3s; }
+    .tarjeta:nth-child(4) { animation-delay: 0.4s; }
+    .tarjeta:nth-child(5) { animation-delay: 0.5s; }
+    .tarjeta:nth-child(6) { animation-delay: 0.6s; }
+
+    @media (max-width: 600px) {
+      header { padding: 1rem 1.2rem; }
+      .hero { padding: 3.5rem 1.2rem 3rem; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+      .hero-texto { text-align: center; }
+      .hero-imagen { height: 150px; }
+      .seccion { padding: 2rem 1.2rem 4rem; }
+      .destacado { padding: 1.8rem; }
+      .modal { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <span class="logo">🎨 Cultura</span>
+    <a href="index.html" class="btn-volver">← Volver</a>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-texto">
+        <div class="hero-etiqueta">Arte y tradición</div>
+        <!-- 👉 Cambia el título aquí -->
+        <h1>La cultura<br>nos une</h1>
+        <!-- 👉 Cambia el subtítulo aquí -->
+        <p>Explora el arte, las tradiciones y la historia que forman nuestra identidad. Toca una tarjeta para saber más.</p>
+      </div>
+      <!-- 👉 Cambia esta URL por la imagen PNG transparente que quieras -->
+      <img src="https://imgs.search.brave.com/e2BzPvUmqAUHzy86SRCZx-Ewf71H7QXlozhxMFkULNo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmlt/Z3VyLmNvbS9STnlU/VllqLnBuZw" alt="imagen cultura" class="hero-imagen">
+    </div>
+  </section>
+  <div class="destacado">
+    <div class="destacado-icono">🌎</div>
+    <div class="destacado-texto">
+      <h2>México, tierra de cultura</h2>
+      <!-- 👉 Cambia este dato curioso -->
+      <p>México tiene 35 sitios declarados Patrimonio de la Humanidad por la UNESCO, siendo uno de los países con mayor riqueza cultural del planeta. Desde las pirámides mayas hasta el mariachi.</p>
+    </div>
+  </div>
+
+  <!-- ===== TARJETAS ===== -->
+  <!-- 👉 El atributo onclick="abrirModal('id')" conecta con la info del JS abajo -->
+  <section class="seccion">
+    <h2 class="seccion-titulo">Expresiones <span>culturales</span></h2>
+    <div class="seccion-linea"></div>
+
+    <div class="grid">
+
+      <!-- 👉 Para cambiar la imagen: reemplaza la URL en style="background-image: url('...')" -->
+
+      <div class="tarjeta" onclick="abrirModal('arte')">
+        <div class="tarjeta-bg" style="background-image: url('https://i.etsystatic.com/7365615/r/il/0badff/1208844024/il_570xN.1208844024_g7qn.jpg')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Arte</div>
+          <p class="tarjeta-desc">Pintura, escultura y muralismo. México tiene grandes artistas reconocidos en todo el mundo.</p>
+          <span class="tarjeta-tag">Visual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('gastronomia')">
+        <div class="tarjeta-bg" style="background-image: url('https://fundacionherdez.com/wp-content/uploads/2024/01/comida-mexicana-749x500-1.jpg')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Gastronomía</div>
+          <p class="tarjeta-desc">La cocina mexicana es Patrimonio de la UNESCO. Sabores únicos que conquistan el mundo.</p>
+          <span class="tarjeta-tag">Tradición</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('danzafolklorica')">
+        <div class="tarjeta-bg" style="background-image: url('https://larevistamujer.com/wpMAG/wp-content/uploads/2018/10/Veracruz.jpg')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Danza Folklórica</div>
+          <p class="tarjeta-desc">Colores, movimiento y tradición en cada baile. Desde la Guelaguetza hasta el Jarabe Tapatío.</p>
+          <span class="tarjeta-tag">Danza</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('literaturas')">
+        <div class="tarjeta-bg" style="background-image: url('https://revistamira.com.mx/wp-content/uploads/2024/02/LIBROS-1.webp')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Literatura</div>
+          <p class="tarjeta-desc">México tiene grandes escritores y poetas que han dejado huella en las letras universales.</p>
+          <span class="tarjeta-tag">Letras</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('cine')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/R4LF-9Z2rbRjyLOrhy0BD7lEiYvnY7YExpriHfebZFY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bWV4aWNvZGVzY29u/b2NpZG8uY29tLm14/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIw/LzA5L2Q0NWRhZmMx/MWJjZGExNzQ1NmI3/MDI1MTYwNjY5NjU5/LmpwZw')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Cine</div>
+          <p class="tarjeta-desc">La Época de Oro del cine mexicano y los directores que brillan en Hollywood hoy en día.</p>
+          <span class="tarjeta-tag">Audiovisual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('artesania')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/947nArW1i8Wz__4cP0la2JrDWkg6O8yBSnybaLg5fOc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9yZWN1/ZXJkb3MtZGUtbSVD/MyVBOXhpY28tZW4t/ZWwtbWVyY2Fkby1h/cnRlcy1tYXlhcy1t/ZXhpY2Fub3MtYm9y/ZGFkby1sYS10ZWxh/LXBsYWNhcy1waXIl/QzMlQTFtaWRlcy0x/MTYyNzAxMjYuanBn')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Artesanía</div>
+          <p class="tarjeta-desc">Barro negro, talavera, huipiles y alebrijes. La habilidad artesanal de México es única en el mundo.</p>
+          <span class="tarjeta-tag">Tradición</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModalFondo(event)">
+    <div class="modal">
+      <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+      <span class="modal-icono"  id="modalIcono"></span>
+      <div  class="modal-nombre" id="modalNombre"></div>
+      <span class="modal-tag"    id="modalTag"></span>
+      <div  class="modal-linea"></div>
+      <p    class="modal-desc"   id="modalDesc"></p>
+      <div  class="modal-datos"  id="modalDatos"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       INFORMACIÓN DE CADA TEMA — EDITA AQUÍ FÁCILMENTE
+
+       Para AGREGAR un tema nuevo:
+         1. Copia un bloque y pégalo abajo con una nueva clave
+         2. Agrega la tarjeta en el HTML con onclick="abrirModal('clave')"
+
+       Para EDITAR un tema:
+         Cambia el texto de icono, nombre, tag, desc o cualquier dato
+    ===================================================== */
+    const temas = {
+
+      arte: {
+        icono: '🖼️',
+        nombre: 'Arte',
+        tag: 'Arte Visual',
+        desc: 'El arte mexicano es una fusión de influencias prehispánicas, coloniales y modernas. El muralismo mexicano, nacido tras la Revolución, es uno de los movimientos artísticos más importantes del siglo XX, con figuras que pintaron la historia y el alma de México en enormes paredes.',
+        datos: [
+          { icon: '🖌️', label: 'Muralistas insignes',   valor: 'Diego Rivera, José Clemente Orozco, David Siqueiros' },
+          { icon: '🌺', label: 'Figura icónica',         valor: 'Frida Kahlo: reconocida mundialmente por su obra autobiográfica' },
+          { icon: '🏛️', label: 'Museos destacados',     valor: 'Museo Nacional de Arte, Palacio de Bellas Artes, MUNAL' },
+          { icon: '🌍', label: 'Reconocimiento',         valor: 'El muralismo mexicano influyó al arte latinoamericano y mundial' },
+          { icon: '🎨', label: 'Arte prehispánico',      valor: 'Códices, esculturas y murales de las civilizaciones antiguas de México' },
+        ]
+      },
+
+      gastronomia: {
+        icono: '🌮',
+        nombre: 'Gastronomía',
+        tag: 'Patrimonio UNESCO',
+        desc: 'La cocina mexicana fue declarada Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO en 2010. Es una de las más diversas y complejas del mundo, resultado de miles de años de historia, tradición indígena y fusión cultural.',
+        datos: [
+          { icon: '🏆', label: 'Reconocimiento',         valor: 'Patrimonio Cultural Inmaterial de la UNESCO desde 2010' },
+          { icon: '🌶️', label: 'Ingrediente base',       valor: 'El chile: más de 60 variedades usadas en la cocina mexicana' },
+          { icon: '🍫', label: 'Origen mexicano',        valor: 'El chocolate, el maíz, el aguacate y el tomate son de México' },
+          { icon: '🌮', label: 'Platillos icónicos',     valor: 'Mole, pozole, tamales, chiles en nogada y tacos al pastor' },
+          { icon: '🌍', label: 'Influencia global',      valor: 'La cocina mexicana es una de las más consumidas en todo el mundo' },
+        ]
+      },
+
+      danzafolklorica: {
+        icono: '💃',
+        nombre: 'Danza Folklórica',
+        tag: 'Danza Tradicional',
+        desc: 'La danza folklórica mexicana refleja la diversidad cultural de sus regiones. Cada estado tiene sus propios trajes, ritmos y pasos que cuentan historias de sus pueblos, sus creencias y sus tradiciones. Es una de las expresiones culturales más vivas y coloridas del país.',
+        datos: [
+          { icon: '🦋', label: 'Baile más famoso',       valor: 'Jarabe Tapatío — considerado el baile nacional de México' },
+          { icon: '🎊', label: 'Festival importante',    valor: 'Guelaguetza en Oaxaca: fiesta de danzas indígenas cada julio' },
+          { icon: '👗', label: 'Vestuario',              valor: 'Trajes típicos bordados a mano con colores y simbolismo regional' },
+          { icon: '🎶', label: 'Géneros asociados',      valor: 'Huapango, son jarocho, cumbia, polka norteña y danzón' },
+          { icon: '🏫', label: 'Educación',              valor: 'El Ballet Folklórico de México es referente mundial desde 1952' },
+        ]
+      },
+
+      literaturas: {
+        icono: '📚',
+        nombre: 'Literatura',
+        tag: 'Letras Mexicanas',
+        desc: 'La literatura mexicana abarca desde los textos prehispánicos en náhuatl hasta los grandes autores contemporáneos. México ha dado al mundo escritores y poetas que han marcado la literatura universal con obras llenas de realismo mágico, identidad e historia.',
+        datos: [
+          { icon: '🏆', label: 'Premio Nobel',           valor: 'Octavio Paz — Premio Nobel de Literatura 1990' },
+          { icon: '📖', label: 'Autores imprescindibles',valor: 'Juan Rulfo, Carlos Fuentes, Elena Poniatowska, Rosario Castellanos' },
+          { icon: '🌵', label: 'Obra cumbre',            valor: 'Pedro Páramo de Juan Rulfo: influyó en García Márquez y el boom latinoamericano' },
+          { icon: '📜', label: 'Raíces antiguas',        valor: 'Poesía náhuatl de Nezahualcóyotl: siglo XV' },
+          { icon: '📰', label: 'Géneros destacados',     valor: 'Novela, poesía, crónica periodística y cuento fantástico' },
+        ]
+      },
+
+      cine: {
+        icono: '🎬',
+        nombre: 'Cine',
+        tag: 'Audiovisual',
+        desc: 'México vivió su Época de Oro del cine en los años 40 y 50, con figuras legendarias que brillaron en toda Latinoamérica. Hoy, una nueva generación de directores mexicanos conquista Hollywood y los festivales internacionales más importantes del mundo.',
+        datos: [
+          { icon: '⭐', label: 'Época de Oro',           valor: 'María Félix, Pedro Infante, Jorge Negrete, Cantinflas' },
+          { icon: '🏆', label: 'Directores actuales',    valor: 'Alfonso Cuarón, Guillermo del Toro, Alejandro González Iñárritu' },
+          { icon: '🥇', label: 'Premios Óscar',          valor: 'Los tres directores han ganado el Óscar a Mejor Director' },
+          { icon: '🎥', label: 'Películas icónicas',     valor: 'Roma, El laberinto del fauno, Amores Perros, Y tu mamá también' },
+          { icon: '🎭', label: 'Festival',               valor: 'Festival Internacional de Cine de Guadalajara: el más grande de América Latina' },
+        ]
+      },
+
+      artesania: {
+        icono: '🏺',
+        nombre: 'Artesanía',
+        tag: 'Tradición Manual',
+        desc: 'La artesanía mexicana es una de las más ricas y variadas del mundo. Cada región tiene su especialidad: barro negro en Oaxaca, talavera en Puebla, huipiles bordados en Chiapas, y los coloridos alebrijes. Son piezas únicas hechas a mano que reflejan siglos de tradición.',
+        datos: [
+          { icon: '🦎', label: 'Alebrije',               valor: 'Figuras fantásticas de madera o cartón pintadas a mano, originarias de Oaxaca' },
+          { icon: '🏺', label: 'Barro negro',            valor: 'Técnica milenaria de Oaxaca declarada Patrimonio Cultural' },
+          { icon: '🌺', label: 'Talavera',               valor: 'Cerámica de Puebla y Tlaxcala reconocida como Patrimonio de la UNESCO' },
+          { icon: '🧵', label: 'Textiles',               valor: 'Huipiles, rebozos y tapetes bordados con técnicas prehispánicas' },
+          { icon: '💰', label: 'Economía',               valor: 'Más de 12 millones de artesanos en México generan riqueza y empleo' },
+        ]
+      },
+
+    }; // ← fin del objeto temas
+
+    /* =====================================================
+       FUNCIONES DEL MODAL — NO ES NECESARIO EDITAR ESTO
+    ===================================================== */
+    function abrirModal(id) {
+      const d = temas[id];
+      if (!d) return;
+
+      document.getElementById('modalIcono').textContent  = d.icono;
+      document.getElementById('modalNombre').textContent = d.nombre;
+      document.getElementById('modalTag').textContent    = d.tag;
+      document.getElementById('modalDesc').textContent   = d.desc;
+
+      document.getElementById('modalDatos').innerHTML = d.datos.map(dato => `
+        <div class="modal-dato">
+          <span class="modal-dato-icon">${dato.icon}</span>
+          <span><strong>${dato.label}:</strong> ${dato.valor}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modalOverlay').classList.add('activo');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalOverlay').classList.remove('activo');
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target === document.getElementById('modalOverlay')) cerrarModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+  </script>
+
+</body>
+</html>

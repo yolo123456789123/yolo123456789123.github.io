@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Música</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ======================================
+       VARIABLES — EDITA AQUÍ FÁCILMENTE
+    ====================================== */
+    :root {
+      --color-fondo:        #0a0a0a;
+      --color-acento:       #b44fff;       /* Morado — color principal de música */
+      --color-acento2:      #ff4fae;       /* Rosa secundario */
+      --color-texto:        #ffffff;
+      --color-texto-suave:  #aaaaaa;
+      --color-tarjeta:      #181818;
+      --color-tarjeta-borde:#2a2a2a;
+
+      --fuente-titulo: 'Righteous', cursive;
+      --fuente-cuerpo: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+      min-height: 100vh;
+    }
+
+    /* ======================================
+       HEADER
+    ====================================== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 2px solid var(--color-acento);
+      background: rgba(0,0,0,0.8);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: bajarHeader 0.5s ease both;
+    }
+
+    @keyframes bajarHeader {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.6rem;
+      color: var(--color-acento);
+      text-decoration: none;
+    }
+
+    .btn-volver {
+      font-family: var(--fuente-cuerpo);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid var(--color-acento);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-acento);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-volver:hover { background: var(--color-acento); color: #fff; }
+
+    /* ======================================
+       HERO
+    ====================================== */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      animation: aparecerArriba 0.7s ease 0.1s both;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .hero-texto {
+      flex: 1;
+      min-width: 260px;
+      text-align: left;
+    }
+
+    /* 👉 Cambia height para ajustar el tamaño de la imagen */
+    .hero-imagen {
+      height: 220px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(180,79,255,0.35));
+      animation: flotar 4s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-15px); }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(180,79,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Nota musical decorativa animada */
+    .hero::after {
+      content: '♪';
+      position: absolute;
+      font-size: 12rem;
+      color: rgba(180,79,255,0.04);
+      top: 0; right: 5%;
+      line-height: 1;
+      pointer-events: none;
+      animation: flotar 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .hero-etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      color: var(--color-texto);
+      text-shadow: 0 0 40px rgba(180,79,255,0.4);
+    }
+
+    .hero p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--color-texto-suave);
+      max-width: 480px;
+      margin: 1.2rem auto 0;
+    }
+
+    /* ======================================
+       DATO DESTACADO
+    ====================================== */
+    .destacado {
+      background: linear-gradient(135deg, rgba(180,79,255,0.1), rgba(255,79,174,0.07));
+      border: 1px solid rgba(180,79,255,0.25);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      animation: aparecerArriba 0.8s ease 0.3s both;
+    }
+
+    .destacado-icono { font-size: 4rem; flex-shrink: 0; }
+
+    .destacado-texto h2 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      color: var(--color-acento);
+      margin-bottom: 0.5rem;
+    }
+
+    .destacado-texto p {
+      color: var(--color-texto-suave);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ======================================
+       TARJETAS
+    ====================================== */
+    .seccion {
+      padding: 3rem 2rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .seccion-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .seccion-titulo span { color: var(--color-acento); }
+
+    .seccion-linea {
+      width: 50px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta {
+      position: relative;
+      border: 1px solid var(--color-tarjeta-borde);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      animation: aparecerArriba 0.6s ease both;
+      user-select: none;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .tarjeta-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+      z-index: 0;
+    }
+
+    .tarjeta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+      z-index: 1;
+    }
+
+    .tarjeta:hover .tarjeta-bg { transform: scale(1.07); }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-acento);
+      box-shadow: 0 8px 30px rgba(180,79,255,0.3);
+    }
+
+    .tarjeta:active { transform: scale(0.97); }
+
+    .tarjeta-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem;
+    }
+
+    .tarjeta-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .tarjeta-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    .tarjeta-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .tarjeta-hint {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ======================================
+       MODAL
+    ====================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.activo {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #141414;
+      border: 1px solid var(--color-acento);
+      border-radius: 18px;
+      padding: 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      transform: scale(0.85) translateY(30px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 60px rgba(180,79,255,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.activo .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--color-texto-suave);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .modal-cerrar:hover { color: #fff; transform: rotate(90deg); }
+
+    .modal-icono { font-size: 4rem; margin-bottom: 1rem; display: block; }
+
+    .modal-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-linea {
+      width: 40px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-datos { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .modal-dato {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--color-texto-suave);
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .modal-dato-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .modal-dato strong { color: var(--color-texto); }
+
+    /* ======================================
+       ANIMACIONES Y RESPONSIVE
+    ====================================== */
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tarjeta:nth-child(1) { animation-delay: 0.1s; }
+    .tarjeta:nth-child(2) { animation-delay: 0.2s; }
+    .tarjeta:nth-child(3) { animation-delay: 0.3s; }
+    .tarjeta:nth-child(4) { animation-delay: 0.4s; }
+    .tarjeta:nth-child(5) { animation-delay: 0.5s; }
+    .tarjeta:nth-child(6) { animation-delay: 0.6s; }
+
+    @media (max-width: 600px) {
+      header { padding: 1rem 1.2rem; }
+      .hero { padding: 3.5rem 1.2rem 3rem; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+      .hero-texto { text-align: center; }
+      .hero-imagen { height: 150px; }
+      .seccion { padding: 2rem 1.2rem 4rem; }
+      .destacado { padding: 1.8rem; }
+      .modal { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <span class="logo">🎵 Música</span>
+    <a href="index.html" class="btn-volver">← Volver</a>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-texto">
+        <div class="hero-etiqueta">Ritmos y sonidos</div>
+        <!-- 👉 Cambia el título aquí -->
+        <h1>La música<br>es el alma</h1>
+        <!-- 👉 Cambia el subtítulo aquí -->
+        <p>Descubre los géneros, artistas e historias que hacen vibrar al mundo. Toca una tarjeta para saber más.</p>
+      </div>
+      <!-- 👉 Cambia esta URL por la imagen PNG transparente que quieras -->
+      <img src="https://imgs.search.brave.com/mCm00JNJe7thWZSXNnIBCHhuztT6-U3nUq8a9z61p3g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cG5nYWxsLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMTcvQ2hh/bGluby1TYW5jaGV6/LVRyYWRpdGlvbmFs/LU1leGljYW4tQXR0/aXJlLVBORy0zMDB4/MjI1LnBuZw" alt="imagen música" class="hero-imagen">
+    </div>
+  </section>
+
+  <!-- ===== DATO DESTACADO ===== -->
+  <div class="destacado">
+    <div class="destacado-icono">🎙️</div>
+    <div class="destacado-texto">
+      <h2>México suena en el mundo</h2>
+      <!-- 👉 Cambia este dato curioso -->
+      <p>El Mariachi fue declarado Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO en 2011. Es uno de los símbolos más reconocidos de México en todo el planeta y ha inspirado a músicos de decenas de países.</p>
+    </div>
+  </div>
+
+  <!-- ===== TARJETAS ===== -->
+  <!-- 👉 El atributo onclick="abrirModal('id')" conecta con la info del JS abajo -->
+  <section class="seccion">
+    <h2 class="seccion-titulo">Géneros <span>musicales</span></h2>
+    <div class="seccion-linea"></div>
+
+    <div class="grid">
+
+      <!-- 👉 Para cambiar la imagen: reemplaza la URL en style="background-image: url('...')" -->
+
+      <div class="tarjeta" onclick="abrirModal('mariachi')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/K62yKuP2Tv1phVPwTdTvzTxPT3tsmw7pzVjy6pgO4HE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNzYx/MzMwNjQvZXMvZm90/by9oaXNwYW5pYy13/b21hbi13aXRoLW1h/cmlhY2hpLXBsYXll/cnMuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPTBGWExLbHhi/dFNwT2pOUFIwSE5S/ODZjWjFxVUFfSmct/QmZPVTdOaTZUTm89')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Mariachi</div>
+          <p class="tarjeta-desc">El sonido más reconocido de México en el mundo. Tradición, pasión y orgullo nacional.</p>
+          <span class="tarjeta-tag">Tradicional</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('regional')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/J6t_TThVW9AQGfBixYLM4V33-UhTPPP2nH6r0FTJkG0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c295Z3J1cGVyby5j/b20ubXgvd3AtY29u/dGVudC91cGxvYWRz/LzIwMjUvMTAvY2Fu/dGFudGVzLWRlbC1y/ZWdpb25hbC1tZXhp/Y2Fuby1xdWUtbXVy/aWVyb24tdHJhZ2lj/YW1lbnRlLTk2MHg2/MDUuanBn')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Regional Mexicano</div>
+          <p class="tarjeta-desc">Banda, norteño, corridos y más. El género que domina las listas en México y EEUU.</p>
+          <span class="tarjeta-tag">Popular</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('rock')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/gnmFJDtkVL4D-nF-h4thy_8_CfleitafYDG4VQ91zss/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvOTc3/ODkzNDEvcGhvdG8v/bWV4aWNvLWNpdHkt/bWV4aWNvLXNpbmdl/ci1vZi10cmktYWxl/eC1sb3JhLWF0dGVu/ZHMtYS1jb25mZXJl/bmNlLWFzLXBhcnQt/b2YtdGhlLXJvY2st/bi1yb2xsZXIuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPTJD/dW5iZDJaZ2RodkhC/SzR6YVhLUGtaN1Jw/MDdOeEFMeXZGdV94/WUl1aTg9')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Rock</div>
+          <p class="tarjeta-desc">Desde los 60 hasta hoy. México tiene una escena rockera única y potente en Latinoamérica.</p>
+          <span class="tarjeta-tag">Rock</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('pop')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/JDLRxHpo4EkLLeYvtLYEFhTDJ98ZvfFNlIoJ8VSIT74/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/ODEzdkM3Z1E5b0wu/anBn')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Pop Latino</div>
+          <p class="tarjeta-desc">Melodías pegajosas y artistas que conquistan el mundo. México es potencia del pop en español.</p>
+          <span class="tarjeta-tag">Pop</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('electronica')">
+        <div class="tarjeta-bg" style="background-image: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Electrónica</div>
+          <p class="tarjeta-desc">Beats, sintetizadores y festivales que mueven masas. La escena electrónica crece cada año.</p>
+          <span class="tarjeta-tag">Electrónica</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('hiphop')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/Jd_rQW9w9SNzM1e3F6cGDV8xzTl04TEqpHesE7s7ylw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c29waXRhcy5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDgvaGlzdG9yaWEt/cmFwLWhpcC1ob3At/bWV4aWNvLWNvbnRy/b2wtbWFjaGV0ZS1t/dWNoby1iYXJhdG8u/anBlZw')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Hip-Hop & Rap</div>
+          <p class="tarjeta-desc">Letras con mensaje, ritmo y actitud. El rap en español conquista generaciones enteras.</p>
+          <span class="tarjeta-tag">Urbano</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModalFondo(event)">
+    <div class="modal">
+      <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+      <span class="modal-icono"  id="modalIcono"></span>
+      <div  class="modal-nombre" id="modalNombre"></div>
+      <span class="modal-tag"    id="modalTag"></span>
+      <div  class="modal-linea"></div>
+      <p    class="modal-desc"   id="modalDesc"></p>
+      <div  class="modal-datos"  id="modalDatos"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       INFORMACIÓN DE CADA GÉNERO — EDITA AQUÍ FÁCILMENTE
+
+       Para AGREGAR un género nuevo:
+         1. Copia un bloque y pégalo con una nueva clave
+         2. Agrega la tarjeta en el HTML con onclick="abrirModal('clave')"
+
+       Para EDITAR:
+         Cambia el texto de icono, nombre, tag, desc o cualquier dato
+    ===================================================== */
+    const generos = {
+
+      mariachi: {
+        icono: '🎺',
+        nombre: 'Mariachi',
+        tag: 'Música Tradicional',
+        desc: 'El mariachi es el género musical más representativo de México. Originario de Jalisco, combina guitarras, violines, trompetas y el característico traje de charro. Fue declarado Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO en 2011.',
+        datos: [
+          { icon: '🏆', label: 'Reconocimiento',         valor: 'Patrimonio Cultural de la UNESCO desde 2011' },
+          { icon: '📍', label: 'Origen',                 valor: 'Jalisco, México — siglo XIX' },
+          { icon: '🎻', label: 'Instrumentos',           valor: 'Guitarrón, vihuela, violín, trompeta y guitarra' },
+          { icon: '⭐', label: 'Figura icónica',         valor: 'Vicente Fernández — "El Rey" del mariachi' },
+          { icon: '🌍', label: 'Presencia global',       valor: 'Presente en más de 30 países alrededor del mundo' },
+        ]
+      },
+
+      regional: {
+        icono: '🤠',
+        nombre: 'Regional Mexicano',
+        tag: 'Música Popular',
+        desc: 'El regional mexicano es el género más escuchado en México y entre la comunidad latina en Estados Unidos. Engloba varios estilos: banda sinaloense, norteño, corridos tumbados, huapango y cumbia. Es la música que suena en fiestas, carreteras y corazones.',
+        datos: [
+          { icon: '📊', label: 'Popularidad',            valor: 'Género más streameado en México en Spotify' },
+          { icon: '🎷', label: 'Subgéneros',             valor: 'Banda, norteño, corridos, huapango, cumbia, grupero' },
+          { icon: '⭐', label: 'Artistas referentes',    valor: 'Peso Pluma, Natanael Cano, Banda MS, Los Tigres del Norte' },
+          { icon: '🇲🇽', label: 'Identidad',            valor: 'Refleja la vida, el amor y la cultura del norte de México' },
+          { icon: '🌎', label: 'Alcance',                valor: 'Corridos tumbados conquistan listas globales de Billboard' },
+        ]
+      },
+
+      rock: {
+        icono: '🎸',
+        nombre: 'Rock Mexicano',
+        tag: 'Rock',
+        desc: 'El rock llegó a México en los años 60 y desde entonces el país desarrolló su propio sonido. Del avantrock de los 70 al rock urbano de los 90, bandas mexicanas han llenado estadios en todo el continente y dejado un legado que sigue vivo hoy.',
+        datos: [
+          { icon: '📅', label: 'Inicio',                 valor: 'Los Teen Tops popularizaron el rock en México en los 60' },
+          { icon: '🎸', label: 'Bandas icónicas',        valor: 'Café Tacvba, Mana, El Tri, Molotov, Control Machete' },
+          { icon: '🏟️', label: 'Dato',                  valor: 'Maná es la banda de rock en español más exitosa de la historia' },
+          { icon: '🎪', label: 'Festival',               valor: 'Vive Latino — festival de rock más importante de México desde 1998' },
+          { icon: '🔥', label: 'Hoy en día',             valor: 'Artistas como Zoé y Porter mantienen viva la escena alternativa' },
+        ]
+      },
+
+      pop: {
+        icono: '🌟',
+        nombre: 'Pop Latino',
+        tag: 'Pop',
+        desc: 'México es una potencia del pop en español. Sus artistas dominan las listas latinoamericanas y conquistan escenarios internacionales. El pop mexicano mezcla baladas románticas, ritmos tropicales y producción de primer nivel mundial.',
+        datos: [
+          { icon: '⭐', label: 'Artistas globales',      valor: 'Luis Miguel, Alejandro Fernández, Paulina Rubio, Ha*Ash' },
+          { icon: '🏆', label: 'Luis Miguel',            valor: 'El Sol de México — 60 millones de discos vendidos en el mundo' },
+          { icon: '🌎', label: 'Nueva generación',       valor: 'Christian Nodal, Danna, Emilio Navaira, Cazzu' },
+          { icon: '💿', label: 'Industria',              valor: 'México es el 2° mercado musical más grande de América Latina' },
+          { icon: '🎤', label: 'Festivales',             valor: 'Corona Capital y Tecate Emblema reúnen pop, indie y alternativo' },
+        ]
+      },
+
+      electronica: {
+        icono: '🎧',
+        nombre: 'Música Electrónica',
+        tag: 'Electrónica / EDM',
+        desc: 'La música electrónica ha crecido enormemente en México. Desde el techno hasta el house, pasando por el ambient y el trap instrumental, la escena electrónica mexicana tiene productores y DJs que suenan en los mejores clubes y festivales del mundo.',
+        datos: [
+          { icon: '🎪', label: 'Festivales top',         valor: 'EDC México, BPM Festival, Bahidorá, Corona Capital' },
+          { icon: '🎛️', label: 'Géneros',               valor: 'House, techno, ambient, trap beats, lo-fi, cumbia digital' },
+          { icon: '🌍', label: 'DJs mexicanos',          valor: 'Gordo, Rebolledo, Quiero Club — reconocidos internacionalmente' },
+          { icon: '📱', label: 'Tendencia',              valor: 'La música electrónica es el género más popular en plataformas para jóvenes' },
+          { icon: '🏙️', label: 'Ciudad de México',      valor: 'CDMX tiene una de las escenas de clubbing más activas de América Latina' },
+        ]
+      },
+
+      hiphop: {
+        icono: '🎤',
+        nombre: 'Hip-Hop & Rap',
+        tag: 'Urbano',
+        desc: 'El hip-hop en español llegó para quedarse. Desde el rap consciente hasta el trap y el corrido tumbado, los artistas mexicanos usan la música para contar su realidad, su barrio y su identidad. Es el género que más crece entre los jóvenes de todo el mundo.',
+        datos: [
+          { icon: '📅', label: 'Llegada a México',       valor: 'El rap en español comenzó a crecer en los 90 en CDMX y el norte' },
+          { icon: '⭐', label: 'Artistas clave',         valor: 'Santa Fe Klan, C-Kan, Lenin Ramírez, Gera MX, Junior H' },
+          { icon: '🔥', label: 'Fenómeno actual',        valor: 'Los corridos tumbados fusionan hip-hop con regional mexicano' },
+          { icon: '🌎', label: 'Alcance global',         valor: 'Peso Pluma y Santa Fe Klan aparecen en charts mundiales' },
+          { icon: '💬', label: 'Mensaje',                valor: 'El rap mexicano habla de barrio, familia, superación y identidad' },
+        ]
+      },
+
+    }; // ← fin del objeto generos
+
+    /* =====================================================
+       FUNCIONES DEL MODAL — NO ES NECESARIO EDITAR ESTO
+    ===================================================== */
+    function abrirModal(id) {
+      const d = generos[id];
+      if (!d) return;
+
+      document.getElementById('modalIcono').textContent  = d.icono;
+      document.getElementById('modalNombre').textContent = d.nombre;
+      document.getElementById('modalTag').textContent    = d.tag;
+      document.getElementById('modalDesc').textContent   = d.desc;
+
+      document.getElementById('modalDatos').innerHTML = d.datos.map(dato => `
+        <div class="modal-dato">
+          <span class="modal-dato-icon">${dato.icon}</span>
+          <span><strong>${dato.label}:</strong> ${dato.valor}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modalOverlay').classList.add('activo');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalOverlay').classList.remove('activo');
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target === document.getElementById('modalOverlay')) cerrarModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+  </script>
+
+</body>
+</html>

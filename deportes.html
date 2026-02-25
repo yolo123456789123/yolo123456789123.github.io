@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deportes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ======================================
+       VARIABLES — EDITA AQUÍ FÁCILMENTE
+    ====================================== */
+    :root {
+      --color-fondo:        #0a0a0a;
+      --color-acento:       #2db84b;
+      --color-acento2:      #cc1f1f;
+      --color-texto:        #ffffff;
+      --color-texto-suave:  #aaaaaa;
+      --color-tarjeta:      #181818;
+      --color-tarjeta-borde:#2a2a2a;
+
+      --fuente-titulo: 'Righteous', cursive;
+      --fuente-cuerpo: 'Poppins', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+      min-height: 100vh;
+    }
+
+    /* ======================================
+       HEADER
+    ====================================== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 2px solid var(--color-acento);
+      background: rgba(0,0,0,0.8);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: bajarHeader 0.5s ease both;
+    }
+
+    @keyframes bajarHeader {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.6rem;
+      color: var(--color-acento);
+      text-decoration: none;
+    }
+
+    /* Contenedor del logo con imagen */
+    .logo-grupo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* 👉 Ajusta el tamaño de tu imagen cambiando height */
+    .logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .btn-volver {
+      font-family: var(--fuente-cuerpo);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid var(--color-acento);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--color-acento);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-volver:hover { background: var(--color-acento); color: #000; }
+
+    /* ======================================
+       HERO
+    ====================================== */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      animation: aparecerArriba 0.7s ease 0.1s both;
+    }
+
+    /* Contenedor interno: texto a la izquierda, imagen a la derecha */
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    /* Bloque de texto */
+    .hero-texto {
+      flex: 1;
+      min-width: 260px;
+      text-align: left;
+    }
+
+    /* 👉 Cambia el tamaño de la imagen del hero aquí */
+    .hero-imagen {
+      height: 390px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(45,184,75,0.3));
+      animation: flotar 4s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-15px); }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(45,184,75,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-etiqueta {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      color: var(--color-texto);
+      text-shadow: 0 0 40px rgba(45,184,75,0.3);
+    }
+
+    .hero p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--color-texto-suave);
+      max-width: 480px;
+      margin: 1.2rem auto 0;
+    }
+
+    /* ======================================
+       DATO DESTACADO
+    ====================================== */
+    .destacado {
+      background: linear-gradient(135deg, rgba(45,184,75,0.1), rgba(204,31,31,0.08));
+      border: 1px solid rgba(45,184,75,0.25);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      animation: aparecerArriba 0.8s ease 0.3s both;
+    }
+
+    .destacado-icono { font-size: 4rem; flex-shrink: 0; }
+
+    .destacado-texto h2 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.5rem;
+      color: var(--color-acento);
+      margin-bottom: 0.5rem;
+    }
+
+    .destacado-texto p {
+      color: var(--color-texto-suave);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ======================================
+       TARJETAS
+    ====================================== */
+    .seccion {
+      padding: 3rem 2rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .seccion-titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .seccion-titulo span { color: var(--color-acento); }
+
+    .seccion-linea {
+      width: 50px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta {
+      position: relative;
+      border: 1px solid var(--color-tarjeta-borde);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      animation: aparecerArriba 0.6s ease both;
+      user-select: none;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Imagen de fondo de la tarjeta */
+    .tarjeta-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+      z-index: 0;
+    }
+
+    /* Overlay oscuro para que el texto se lea bien */
+    .tarjeta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+      z-index: 1;
+    }
+
+    /* Zoom en la imagen al hacer hover */
+    .tarjeta:hover .tarjeta-bg { transform: scale(1.07); }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-acento);
+      box-shadow: 0 8px 30px rgba(45,184,75,0.3);
+    }
+
+    .tarjeta:active { transform: scale(0.97); }
+
+    /* Contenido encima de la imagen */
+    .tarjeta-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem;
+    }
+
+    .tarjeta-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .tarjeta-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    .tarjeta-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .tarjeta-hint {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ======================================
+       MODAL
+    ====================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.activo {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #141414;
+      border: 1px solid var(--color-acento);
+      border-radius: 18px;
+      padding: 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      transform: scale(0.85) translateY(30px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 60px rgba(45,184,75,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.activo .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--color-texto-suave);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .modal-cerrar:hover { color: #fff; transform: rotate(90deg); }
+
+    .modal-icono { font-size: 4rem; margin-bottom: 1rem; display: block; }
+
+    .modal-nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      border: 1px solid var(--color-acento);
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-linea {
+      width: 40px; height: 3px;
+      background: var(--color-acento);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-datos { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .modal-dato {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--color-texto-suave);
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .modal-dato-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .modal-dato strong { color: var(--color-texto); }
+
+    /* ======================================
+       ANIMACIONES Y RESPONSIVE
+    ====================================== */
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tarjeta:nth-child(1) { animation-delay: 0.1s; }
+    .tarjeta:nth-child(2) { animation-delay: 0.2s; }
+    .tarjeta:nth-child(3) { animation-delay: 0.3s; }
+    .tarjeta:nth-child(4) { animation-delay: 0.4s; }
+    .tarjeta:nth-child(5) { animation-delay: 0.5s; }
+    .tarjeta:nth-child(6) { animation-delay: 0.6s; }
+
+    @media (max-width: 600px) {
+      header { padding: 1rem 1.2rem; }
+      .hero { padding: 3.5rem 1.2rem 3rem; }
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+      .hero-texto { text-align: center; }
+      .hero-imagen { height: 150px; }
+      .seccion { padding: 2rem 1.2rem 4rem; }
+      .destacado { padding: 1.8rem; }
+      .modal { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <!-- 👉 Cambia "icono-deporte.png" por el nombre exacto de tu archivo PNG -->
+    <div class="logo-grupo">
+      <!-- 👉 Cambia esta URL por cualquier imagen PNG transparente que encuentres en internet -->
+      <img src="https://cdn-icons-png.flaticon.com/512/857/857418.png" alt="icono deportes" class="logo-img">
+      <span class="logo">Deportes</span>
+    </div>
+    <a href="index.html" class="btn-volver">← Volver</a>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Texto del hero -->
+      <div class="hero-texto">
+        <div class="hero-etiqueta">Mundo deportivo</div>
+        <!-- 👉 Cambia el título aquí -->
+        <h1>El deporte<br>es vida</h1>
+        <!-- 👉 Cambia el subtítulo aquí -->
+        <p>Descubre todo sobre tus deportes favoritos. Toca una tarjeta para saber más.</p>
+      </div>
+
+      <!-- 👉 Cambia esta URL por la imagen PNG con fondo transparente que quieras -->
+      <img
+        src="https://imgs.search.brave.com/f8haYDKmMQYREPuhQS8t-uWpB-Aqpw4abyLP-N_a6aA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zcG9y/dHJlbmRlcnMuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDI0/LzA5L1Nlcmdpby1D/aGVjby1QZXJlei1Q/TkctRm9ybXVsYS0x/LVJlZC1CdWxsLVJl/bmRlci0zNzB4Mzg5/LnBuZw"
+        alt="imagen deportes"
+        class="hero-imagen"
+      >
+
+    </div>
+  </section>
+
+  <!-- ===== DATO DESTACADO ===== -->
+  <div class="destacado">
+    <div class="destacado-icono">🏆</div>
+    <div class="destacado-texto">
+      <h2>¿Sabías que...?</h2>
+      <!-- 👉 Cambia este dato curioso -->
+      <p>El fútbol es el deporte más practicado del mundo, con más de 265 millones de jugadores activos en más de 200 países.buuuuuu </p>
+    </div>
+  </div>
+
+  <!-- ===== TARJETAS ===== -->
+  <!-- 👉 El atributo onclick="abrirModal('id')" conecta con la info del JS abajo -->
+  <section class="seccion">
+    <h2 class="seccion-titulo">Deportes <span>populares</span></h2>
+    <div class="seccion-linea"></div>
+
+    <div class="grid">
+
+      <!-- 👉 Para cambiar la imagen: reemplaza la URL en style="background-image: url('...')" -->
+
+      <div class="tarjeta" onclick="abrirModal('futbol')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/3WbwWn3VYp_uu1BNUQeBupmDBaFYfq1xXrD32pBtgjQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvaGQvbWV4/aWNvLXNvY2Nlci03/azQ1MjNxYXMxamg5/cTNzLmpwZw')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Fútbol</div>
+          <p class="tarjeta-desc">El deporte rey. Pasión, goles y emoción en cada partido.</p>
+          <span class="tarjeta-tag">Equipo</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('basquetbol')">
+        <div class="tarjeta-bg" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Básquetbol</div>
+          <p class="tarjeta-desc">Velocidad, habilidad y canastas espectaculares.</p>
+          <span class="tarjeta-tag">Equipo</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('automovilismo')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/KBY61JlcOh5jYHjLhawQVXGil5jiqrsIoxlw-V-MOUU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/ZWxmaW5hbmNpZXJv/LmNvbS5teC9yZXNp/emVyL3YyL0RTNktL/SUtKTFZFTFBCUjRF/TzVBUkszM0hRLmpw/Zz9zbWFydD10cnVl/JmF1dGg9ZmRjYjUx/MDkxN2ZjYTg1NGFl/YTJkMTZhM2IyOTRj/ZmY2YTMwOGMzYTRh/YmQyYzY1M2MzZmMw/N2I4Yzc0ZmIzOSZ3/aWR0aD00MDAmaGVp/Z2h0PTIyNSZxdWFs/aXR5PTg1')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Automovilismo</div>
+          <p class="tarjeta-desc">Velocidad, adrenalina y precisión al límite. F1, NASCAR y más.</p>
+          <span class="tarjeta-tag">Motor</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('boxeo')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/-IN9AoDrEwjqHF2B1UgNizPmax-nf_kVzKqjo8PDHAo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9saWJy/YXJ5LnNwb3J0aW5n/bmV3cy5jb20vc3R5/bGVzL2Nyb3Bfc3R5/bGVfMTZfOV9kZXNr/dG9wX3dlYnAvczMv/MjAyMy0xMC8wMTUz/X0NhbmVsbyUyMHZz/JTIwQ2hhcmxvXzAu/anBnLndlYnA_aXRv/az1yckk3aGpKXw')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Boxeo</div>
+          <p class="tarjeta-desc">Disciplina, fuerza y estrategia. México es potencia mundial.</p>
+          <span class="tarjeta-tag">Individual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('natacion')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/SmYw6uQvWbA21-_Lmt5oiv0keqL30Vul8l8_YLfQfWY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ibG9n/Lm1hcnRpLm14L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDIzLzA2/L21leGljby0zMDB4/MTY5LmpwZWc')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Natación</div>
+          <p class="tarjeta-desc">Resistencia y técnica en el agua. El deporte más completo.</p>
+          <span class="tarjeta-tag">Individual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('tenis')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/4z4YTwS84zqfLAoXUMn9EWxXfMrfukjwwPXnTkxtCoE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hYmll/cnRvbWV4aWNhbm9k/ZXRlbmlzLmNvbS93/cC1jb250ZW50L3Ro/ZW1lcy95b290aGVt/ZS9jYWNoZS85NS9i/YW5uZXJfd2ViX2p1/Z2Fkb3Jlc18yN2Vu/ZV9tb3ZfMDEtOTU1/ZGRhZTguanBlZw')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Tenis</div>
+          <p class="tarjeta-desc">Agilidad y precisión en cada golpe. Elegante y competitivo.</p>
+          <span class="tarjeta-tag">Individual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+      <div class="tarjeta" onclick="abrirModal('atletismo')">
+        <div class="tarjeta-bg" style="background-image: url('https://imgs.search.brave.com/WiTmCq5QQ9BHNJkbc9OGLHcutU9q-aMc4apiFD4j2hI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/am9ybmFkYS5jb20u/bXgvbmRqc2ltZy9p/bWFnZXMvam9ybmFk/YS9qb3JuYWRhaW1n/L2F0bGV0aXNtby1t/ZXhpY2Fuby1sdXot/eS1zb21icmEtZW4t/dG9raW8vYXRsZXRp/c21vLW1leGljYW5v/LWx1ei15LXNvbWJy/YS1lbi10b2tpb184/MmNhY2IxZC03YTJl/LTQ3NjUtOWU1Ni03/M2M5MTY5Y2JmOTJf/bWVkaWFsam5pbWdu/ZGltYWdlPWZ1bGxz/aXpl')"></div>
+        <div class="tarjeta-overlay"></div>
+        <div class="tarjeta-contenido">
+          <div class="tarjeta-nombre">Atletismo</div>
+          <p class="tarjeta-desc">La base de todos los deportes. Velocidad y resistencia puras.</p>
+          <span class="tarjeta-tag">Individual</span>
+          <span class="tarjeta-hint">Toca para saber más →</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODAL (no editar estructura, solo el JS abajo) ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModalFondo(event)">
+    <div class="modal">
+      <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+      <span class="modal-icono"  id="modalIcono"></span>
+      <div  class="modal-nombre" id="modalNombre"></div>
+      <span class="modal-tag"    id="modalTag"></span>
+      <div  class="modal-linea"></div>
+      <p    class="modal-desc"   id="modalDesc"></p>
+      <div  class="modal-datos"  id="modalDatos"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       INFORMACIÓN DE CADA DEPORTE — 
+
+       Para AGREGAR un deporte nuevo y te da flojera copiarlo a manooooooo:
+         1. Copia un bloque (ej: el de 'futbol') y pégalo abajo
+         2. Cambia la clave (ej: voleibol: { ... })
+         3. Agrega una tarjeta en el HTML con onclick="abrirModal('voleibol')"
+
+       Para EDITAR un deporte:
+         Cambia el texto de icono, nombre, tag, desc o cualquier dato
+    ===================================================== */
+    const deportes = {
+
+      futbol: {
+        icono: '⚽',
+        nombre: 'Fútbol',
+        tag: 'Deporte de Equipo',
+        desc: 'El fútbol es el deporte más popular del mundo. Dos equipos de 11 jugadores compiten durante 90 minutos para meter el balón en la portería rival. Es mucho más que un juego: es cultura, identidad y pasión.',
+        datos: [
+          { icon: '🌍', label: 'Jugadores en el mundo',  valor: 'Más de 265 millones' },
+          { icon: '👥', label: 'Jugadores por equipo',   valor: '11 en cancha + suplentes' },
+          { icon: '⏱️', label: 'Duración',               valor: '2 tiempos de 45 minutos' },
+          { icon: '🏟️', label: 'Tamaño del campo',       valor: 'Entre 100 y 110 metros de largo' },
+          { icon: '🇲🇽', label: 'En México',             valor: 'La Liga MX es una de las mejores de América' },
+        ]
+      },
+
+      basquetbol: {
+        icono: '🏀',
+        nombre: 'Básquetbol',
+        tag: 'Deporte de Equipo',
+        desc: 'El básquetbol nació en 1891 y hoy es uno de los deportes más emocionantes gracias a la NBA. Requiere velocidad, coordinación y trabajo en equipo. Un partido puede cambiar en los últimos segundos.',
+        datos: [
+          { icon: '🌍', label: 'Aficionados globales',   valor: 'Más de 450 millones' },
+          { icon: '👥', label: 'Jugadores en cancha',     valor: '5 por equipo' },
+          { icon: '⏱️', label: 'Duración',               valor: '4 cuartos de 10 o 12 minutos' },
+          { icon: '📏', label: 'Cancha',                  valor: '28m de largo x 15m de ancho' },
+          { icon: '⭐', label: 'Leyenda',                 valor: 'Michael Jordan: 6 anillos de campeón NBA' },
+        ]
+      },
+
+      automovilismo: {
+        icono: '🏎️',
+        nombre: 'Automovilismo',
+        tag: 'Deporte de Motor',
+        desc: 'El automovilismo es uno de los deportes más emocionantes y tecnológicos del mundo. Los pilotos compiten a velocidades extremas en circuitos alrededor del planeta. La Fórmula 1 es su máxima expresión, combinando ingeniería de punta con reflejos sobrehumanos.',
+        datos: [
+          { icon: '⚡', label: 'Velocidad máxima F1',    valor: 'Más de 370 km/h' },
+          { icon: '🏁', label: 'Categorías principales', valor: 'F1, NASCAR, WRC, MotoGP, IndyCar' },
+          { icon: '🌍', label: 'Aficionados globales',   valor: 'Más de 500 millones siguen la F1' },
+          { icon: '🥇', label: 'Leyendas',               valor: 'Ayrton Senna, Max Verstappen, Michael Schumacher, Lewis Hamilton, Valentino Rossi, Marc Marquez...' },
+          { icon: '🇲🇽', label: 'México en la F1',       valor: 'Gran Premio de México es uno de los más concurridos del mundo' },
+        ]
+      },
+
+      boxeo: {
+        icono: '🥊',
+        nombre: 'Boxeo',
+        tag: 'Deporte Individual',
+        desc: 'El boxeo es un arte marcial donde dos rivales se enfrentan con guantes, golpeando de la cintura para arriba. Requiere fuerza, velocidad, resistencia y sobre todo estrategia y mente fría.',
+        datos: [
+          { icon: '🇲🇽', label: 'México',                valor: 'Más de 70 campeones mundiales' },
+          { icon: '⚖️', label: 'Divisiones',             valor: '17 categorías de peso oficiales' },
+          { icon: '⏱️', label: 'Duración',               valor: 'Hasta 12 rounds de 3 minutos' },
+          { icon: '🥇', label: 'Leyendas mexicanas',     valor: 'Julio César Chávez, "Canelo" Álvarez' },
+          { icon: '💪', label: 'Beneficio principal',    valor: 'Coordinación, fuerza y disciplina mental' },
+        ]
+      },
+
+      natacion: {
+        icono: '🏊',
+        nombre: 'Natación',
+        tag: 'Deporte Individual',
+        desc: 'La natación ejercita casi todos los músculos del cuerpo sin impacto en las articulaciones. Tiene 4 estilos principales: crol, espalda, pecho y mariposa. Es ideal para todas las edades.',
+        datos: [
+          { icon: '🏅', label: 'Historia olímpica',      valor: 'Presente desde los JJ.OO. de 1896' },
+          { icon: '🏊', label: 'Estilos oficiales',      valor: 'Crol, Espalda, Pecho y Mariposa' },
+          { icon: '📏', label: 'Piscina olímpica',       valor: '50 metros de largo, 8 carriles' },
+          { icon: '⚡', label: 'Récord mundial 100m',    valor: '46.91 seg. (César Cielo, 2009)' },
+          { icon: '💙', label: 'Salud',                  valor: 'Ideal para rehabilitación y todas las edades' },
+        ]
+      },
+
+      tenis: {
+        icono: '🎾',
+        nombre: 'Tenis',
+        tag: 'Deporte Individual',
+        desc: 'En el tenis los jugadores golpean la pelota sobre una red usando raqueta. Puede jugarse en singles (1 vs 1) o dobles (2 vs 2). Los 4 Grand Slams son los torneos más importantes del mundo.',
+        datos: [
+          { icon: '🏆', label: 'Grand Slams',            valor: 'Wimbledon, Roland Garros, US Open, Australian Open' },
+          { icon: '🎾', label: 'Superficie',             valor: 'Césped, tierra batida o pista dura' },
+          { icon: '⭐', label: 'Leyendas',               valor: 'Federer, Nadal, Djokovic, Serena Williams' },
+          { icon: '⚡', label: 'Saque más rápido',       valor: '263 km/h (Sam Groth, 2012)' },
+          { icon: '🇲🇽', label: 'México',               valor: 'Rafael Osuna ganó el US Open en 1963' },
+        ]
+      },
+
+      atletismo: {
+        icono: '🏋️',
+        nombre: 'Atletismo',
+        tag: 'Deporte Individual',
+        desc: 'El atletismo es la base de todos los deportes. Engloba carreras de velocidad, resistencia, saltos y lanzamientos. Es el deporte más representado en los Juegos Olímpicos.',
+        datos: [
+          { icon: '🏅', label: 'En olimpiadas',          valor: 'Más de 45 pruebas distintas' },
+          { icon: '⚡', label: 'Récord 100m lisos',      valor: '9.58 seg. (Usain Bolt, 2009)' },
+          { icon: '🏃', label: 'Récord maratón',         valor: '2h 00m 35s (Kelvin Kiptum, 2023)' },
+          { icon: '🦅', label: 'Récord salto largo',     valor: '8.95 metros (Mike Powell, 1991)' },
+          { icon: '🇲🇽', label: 'México destaca en',    valor: 'Marcha atlética a nivel mundial' },
+        ]
+      },
+
+    }; // ← fin del objeto deportes
+
+    /* =====================================================
+       FUNCIONES DEL MODAL — NO ES NECESARIO EDITAR ESTO
+    ===================================================== */
+    function abrirModal(id) {
+      const d = deportes[id];
+      if (!d) return;
+
+      document.getElementById('modalIcono').textContent  = d.icono;
+      document.getElementById('modalNombre').textContent = d.nombre;
+      document.getElementById('modalTag').textContent    = d.tag;
+      document.getElementById('modalDesc').textContent   = d.desc;
+
+      document.getElementById('modalDatos').innerHTML = d.datos.map(dato => `
+        <div class="modal-dato">
+          <span class="modal-dato-icon">${dato.icon}</span>
+          <span><strong>${dato.label}:</strong> ${dato.valor}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modalOverlay').classList.add('activo');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalOverlay').classList.remove('activo');
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalFondo(e) {
+      if (e.target === document.getElementById('modalOverlay')) cerrarModal();
+    }
+
+    // Cerrar con tecla Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+  </script>
+
+</body>
+</html>

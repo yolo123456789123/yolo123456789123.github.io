@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenidos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ===== colores===== */
+    :root {
+      --color-titulo: #ffffff;          /* Color del título */
+      --color-subtitulo: #aaaaaa;       /* Color del subtítulo */
+
+      --color-btn1: #2db84b;           /* Color botón Deportes - verde México */
+      --color-btn2: #f0f0f0;           /* Color botón Cultura - blanco */
+      --color-btn3: #cc1f1f;           /* Color botón Música - rojo México */
+
+      --fuente-titulo: 'Righteous', cursive;        /* Fuente del título */
+      --fuente-cuerpo: 'Poppins', sans-serif;      /* Fuente de los botones */
+
+      --tamanio-titulo: clamp(4rem, 12vw, 9rem);   /* Tamaño del título */
+    }
+
+    /* ===== RESET Y BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--fuente-cuerpo);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== IMAGEN DE FONDO LOCAL ===== */
+    /* 👉 Cambia "fondo.jpg" por el nombre de tu imagen */
+    .fondo-imagen {
+      position: fixed;
+      inset: 0;
+      background-image: url('imagenes/fondo.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    /* Capa oscura encima de la imagen para que el texto se lea bien */
+    .fondo-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.35) 50%,
+        rgba(0,0,0,0.70) 100%
+      );
+      z-index: 0;
+    }
+
+    /* ===== CONTENIDO PRINCIPAL ===== */
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* ===== TÍTULO ===== */
+    .titulo {
+      font-family: var(--fuente-titulo);
+      font-size: var(--tamanio-titulo);
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      animation: aparecerArriba 0.8s ease both;
+      /* Sombra para que resalte sobre cualquier imagen */
+      text-shadow:
+        0 0 40px rgba(0,0,0,0.9),
+        0 4px 20px rgba(0,0,0,0.8),
+        2px 2px 0px rgba(0,0,0,0.5);
+    }
+
+    .titulo span {
+      color: #ffffff;
+      /* Sombra suave para que resalte bien sobre la imagen */
+      filter: drop-shadow(0 0 18px rgba(0,0,0,0.9));
+    }
+
+    .subtitulo {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+      margin-bottom: 3rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      animation: aparecerArriba 0.9s ease 0.1s both;
+    }
+
+    /* ===== BOTONES ===== */
+    .botones {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      position: relative;
+      font-family: var(--fuente-cuerpo);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #0d0d0d;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    /* Efecto de brillo al hacer hover */
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 50%;
+      height: 200%;
+      background: rgba(255,255,255,0.3);
+      transform: skewX(-20deg);
+      transition: left 0.4s;
+    }
+    .btn:hover::after { left: 130%; }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .btn-deportes {
+      background: var(--color-btn1);
+      box-shadow: 0 0 20px rgba(45,184,75,0.5);
+      animation: aparecerArriba 1s ease 0.2s both;
+    }
+    .btn-deportes:hover { box-shadow: 0 0 40px rgba(45,184,75,0.9); }
+
+    .btn-cultura {
+      background: var(--color-btn2);
+      box-shadow: 0 0 20px rgba(240,240,240,0.4);
+      animation: aparecerArriba 1s ease 0.35s both;
+    }
+    .btn-cultura:hover { box-shadow: 0 0 40px rgba(255,255,255,0.8); }
+
+    .btn-musica {
+      background: var(--color-btn3);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(204,31,31,0.5);
+      animation: aparecerArriba 1s ease 0.5s both;
+    }
+    .btn-musica:hover { box-shadow: 0 0 40px rgba(204,31,31,0.9); }
+
+    /* ===== ANIMACIÓN DE ENTRADA ===== */
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .botones { flex-direction: column; align-items: center; }
+      .btn { width: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo: imagen local + overlay oscuro -->
+  <div class="fondo-imagen"></div>
+  <div class="fondo-overlay"></div>
+
+  <!-- Contenido -->
+  <div class="contenedor">
+
+    <!-- Título principal -->
+    <h1 class="titulo"><span>Bienvenidos a conexiones culturales</span></h1>
+    <p class="subtitulo">Elige tu mundo</p>
+
+    <!-- Botones -->
+    <div class="botones">
+
+      <!-- Botón 1: Deportes -->
+      <button class="btn btn-deportes" onclick="irA('deportes')">
+         Deportes
+      </button>
+
+      <!-- Botón 2: Cultura -->
+      <button class="btn btn-cultura" onclick="irA('cultura')">
+         Cultura
+      </button>
+
+      <!-- Botón 3: Música -->
+      <button class="btn btn-musica" onclick="irA('musica')">
+         Música
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    // ===== FUNCIÓN DE LOS BOTONES — EDITA AQUÍ PARA AGREGAR PÁGINAS =====
+    function irA(seccion) {
+      if (seccion === 'deportes') {
+        window.location.href = 'deportes.html';
+      } else if (seccion === 'cultura') {
+        window.location.href = 'cultura.html';
+      } else if (seccion === 'musica') {
+        window.location.href = 'musica.html';
+      }
+    }
+  </script>
+
+</body>
+</html>
